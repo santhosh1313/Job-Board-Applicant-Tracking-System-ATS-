@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ job.title }} | JobBoard ATS{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+            <div>
+                <h1 class="mb-1">{{ job.title }}</h1>
+                <p class="text-muted mb-0">{{ job.company.name }} &middot; {{ job.location }}</p>
+            </div>
+            {% if job.job_type == 'REMOTE' %}
+                <span class="badge badge-remote fs-6">Remote</span>
+            {% else %}
+                <span class="badge badge-onsite fs-6">On-site</span>
+            {% endif %}
+        </div>
+
+        <div class="mb-3 skill-badge-row">
+            {% for skill in job.skills_list %}
+                <span class="badge skill-badge">{{ skill }}</span>
+            {% endfor %}
+        </div>
+
+        <p><strong>Salary:</strong> {{ job.salary_range }}</p>
+        {% if job.application_deadline %}
+            <p><strong>Apply by:</strong> {{ job.application_deadline }}</p>
+        {% endif %}
+
+        <hr>
+        <h5>Job Description</h5>
+        <p class="job-description">{{ job.description|linebreaks }}</p>
+
+        <button type="button" class="btn btn-primary-custom btn-lg mt-3" data-bs-toggle="modal" data-bs-target="#applyModal">
+            Apply for this role
+        </button>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm p-3">
+            <h6 class="text-muted mb-2">About the company</h6>
+            <img src="{{ job.company.logo_url }}" alt="{{ job.company.name }} logo" class="company-logo mb-2">
+            <p class="mb-1"><strong>{{ job.company.name }}</strong></p>
+            <p class="text-muted small mb-1">{{ job.company.location }}</p>
+            {% if job.company.website %}
+                <a href="{{ job.company.website }}" target="_blank" rel="noopener" class="small">Visit website &rarr;</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Application Modal -->
+<div class="modal fade {% if show_modal_errors %}show d-block{% endif %}" id="applyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form method="post" action="{% url 'jobs:apply' job.pk %}" novalidate id="applyForm">
+                {% csrf_token %}
+                <div class="modal-header">
+                    <h5 class="modal-title">Apply to {{ job.title }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Full name</label>
+                        {{ candidate_form.full_name }}
+                        <div class="invalid-feedback">Please enter your full name.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        {{ candidate_form.email }}
+                        <div class="invalid-feedback">Please enter a valid email address.</div>
+                        {% if candidate_form.email.errors %}<div class="text-danger small">{{ candidate_form.email.errors|striptags }}</div>{% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Phone</label>
+                        {{ candidate_form.phone }}
+                        <div class="invalid-feedback">Please enter a valid phone number.</div>
+                        {% if candidate_form.phone.errors %}<div class="text-danger small">{{ candidate_form.phone.errors|striptags }}</div>{% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Portfolio / LinkedIn URL <span class="text-muted">(optional)</span></label>
+                        {{ candidate_form.portfolio_url }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Skills <span class="text-muted">(comma separated, max 200 chars)</span></label>
+                        {{ candidate_form.skills }}
+                        <div class="form-text"><span id="skillCharCount">0</span>/200</div>
+                        {% if candidate_form.skills.errors %}<div class="text-danger small">{{ candidate_form.skills.errors|striptags }}</div>{% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Cover letter <span class="text-muted">(optional)</span></label>
+                        {{ application_form.cover_letter }}
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary-custom">Submit Application</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'jobs/js/validate.js' %}"></script>
+{% endblock %}

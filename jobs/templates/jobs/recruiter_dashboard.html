@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load jobs_extras %}
+{% block title %}Recruiter Dashboard | JobBoard ATS{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <h1 class="mb-0">Candidate Pipeline</h1>
+    <form method="get" class="d-flex gap-2">
+        <select name="job" class="form-select" onchange="this.form.submit()">
+            <option value="">All jobs</option>
+            {% for job in jobs %}
+                <option value="{{ job.pk }}" {% if selected_job == job.pk|stringformat:"s" %}selected{% endif %}>
+                    {{ job.title }} &mdash; {{ job.company.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </form>
+</div>
+
+<div class="row g-3 kanban-row">
+    {% for status_code, status_label in status_choices %}
+    {% with column_apps=pipeline|get_item:status_code %}
+    <div class="col-md-3">
+        <div class="kanban-column">
+            <h6 class="kanban-header status-{{ status_code|lower }}">
+                {{ status_label }}
+                <span class="badge bg-light text-dark ms-1">{{ column_apps|length }}</span>
+            </h6>
+            <div class="kanban-cards">
+                {% for application in column_apps %}
+                <div class="card kanban-card mb-2 shadow-sm">
+                    <div class="card-body p-2">
+                        <p class="mb-1 fw-semibold">{{ application.candidate.full_name }}</p>
+                        <p class="mb-1 small text-muted">{{ application.job.title }}</p>
+                        <p class="mb-2 small text-muted">{{ application.candidate.email }}</p>
+                        <div class="mb-2">
+                            <span class="small text-muted">{{ application.candidate.skills }}</span>
+                        </div>
+                        <form method="post" action="{% url 'jobs:update_status' application.pk %}" class="d-flex gap-1 flex-wrap">
+                            {% csrf_token %}
+                            <input type="hidden" name="job" value="{{ selected_job }}">
+                            {% for code, label in status_choices %}
+                                {% if code != application.status %}
+                                <button type="submit" name="status" value="{{ code }}" class="btn btn-xs btn-outline-secondary status-btn">
+                                    {{ label }}
+                                </button>
+                                {% endif %}
+                            {% endfor %}
+                        </form>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-muted small">No applications in this stage.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endwith %}
+    {% endfor %}
+</div>
+{% endblock %}

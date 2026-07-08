@@ -1,0 +1,136 @@
+:root {
+    --ink: #14213d;
+    --accent: #2f6f4e;
+    --accent-soft: #e7f2ec;
+    --slate: #6b7280;
+    --paper: #f7f8f5;
+    --remote: #2f6f4e;
+    --onsite: #b3541e;
+}
+
+body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", Roboto, -apple-system, sans-serif;
+}
+
+.navbar-brand-custom {
+    background-color: var(--ink);
+}
+
+.brand-mark {
+    background: var(--accent);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-right: 4px;
+}
+
+.brand-suffix {
+    color: var(--slate);
+    font-weight: 400;
+    font-size: 0.85rem;
+}
+
+.hero-strip {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 1rem;
+}
+
+.btn-primary-custom {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.btn-primary-custom:hover {
+    background-color: #245a3f;
+    border-color: #245a3f;
+    color: #fff;
+}
+
+.job-card {
+    border: 1px solid #e5e5e0;
+    border-radius: 10px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.job-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(20, 33, 61, 0.08) !important;
+}
+
+.badge-remote {
+    background-color: var(--accent-soft);
+    color: var(--remote);
+}
+
+.badge-onsite {
+    background-color: #fbe9dd;
+    color: var(--onsite);
+}
+
+.skill-badge {
+    background-color: #eef0f5;
+    color: var(--ink);
+    font-weight: 500;
+    margin-right: 4px;
+    margin-bottom: 4px;
+}
+
+.skill-tag.active {
+    background-color: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+}
+
+.company-logo {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid #eee;
+    padding: 6px;
+}
+
+.job-description {
+    white-space: pre-line;
+}
+
+/* Kanban dashboard */
+.kanban-column {
+    background: #fff;
+    border-radius: 10px;
+    padding: 0.75rem;
+    border: 1px solid #e5e5e0;
+    min-height: 400px;
+}
+
+.kanban-header {
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--ink);
+    margin-bottom: 0.75rem;
+}
+
+.status-applied { border-color: #5b7fbd; }
+.status-review { border-color: #b3541e; }
+.status-shortlist { border-color: #2f6f4e; }
+.status-rejected { border-color: #a13d3d; }
+
+.kanban-card {
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.btn-xs.status-btn {
+    font-size: 0.7rem;
+    padding: 2px 6px;
+}
+
+/* Validation */
+.form-control.is-invalid,
+.form-control.is-valid {
+    background-image: none;
+}
