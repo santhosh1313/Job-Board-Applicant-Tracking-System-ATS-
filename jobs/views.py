@@ -174,3 +174,86 @@ def update_application_status(request, pk):
     if job_filter:
         redirect_url += f'?job={job_filter}'
     return redirect(redirect_url)
+
+from django.views.generic import TemplateView
+
+
+class MyApplicationsView(TemplateView):
+
+    template_name = "jobs/my_applications.html"
+
+
+    def get(self, request):
+
+        email = request.GET.get("email")
+
+        applications = None
+
+
+        if email:
+
+            applications = (
+                JobApplication.objects
+                .filter(candidate__email=email)
+                .select_related(
+                    "job",
+                    "job__company",
+                    "candidate"
+                )
+            )
+
+
+        return render(
+            request,
+            self.template_name,
+            {
+                "applications": applications,
+                "email": email
+            }
+        )
+
+from .forms import JobPostingForm
+class CreateJobView(
+    LoginRequiredMixin,
+    UserPassesTestMixin,
+    View
+):
+
+    def test_func(self):
+        return self.request.user.is_staff
+
+
+    def get(self, request):
+
+        form = JobPostingForm()
+
+        return render(
+            request,
+            "jobs/create_job.html",
+            {"form":form}
+        )
+
+
+    def post(self, request):
+
+        form = JobPostingForm(request.POST)
+
+        if form.is_valid():
+
+            form.save()
+
+            messages.success(
+                request,
+                "Job posted successfully"
+            )
+
+            return redirect(
+                "jobs:recruiter_dashboard"
+            )
+
+
+        return render(
+            request,
+            "jobs/create_job.html",
+            {"form":form}
+        )

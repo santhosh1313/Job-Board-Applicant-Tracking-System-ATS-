@@ -65,3 +65,63 @@ class ApplicationStatusForm(forms.ModelForm):
         widgets = {
             'status': forms.Select(attrs={'class': 'form-select form-select-sm'}),
         }
+
+from .models import JobPosting
+
+
+class JobPostingForm(forms.ModelForm):
+
+    class Meta:
+        model = JobPosting
+
+        fields = [
+            'company',
+            'title',
+            'job_type',
+            'required_skills',
+            'salary_range',
+            'description',
+            'location',
+            'application_deadline',
+            'is_active'
+        ]
+
+        widgets = {
+            'company': forms.Select(
+                attrs={'class': 'form-control'}
+            ),
+
+            'title': forms.TextInput(
+                attrs={'class': 'form-control'}
+            ),
+
+            'job_type': forms.Select(
+                attrs={'class': 'form-control'}
+            ),
+
+            'required_skills': forms.TextInput(
+                attrs={'class': 'form-control'}
+            ),
+
+            'salary_range': forms.TextInput(
+                attrs={'class': 'form-control'}
+            ),
+
+            'description': forms.Textarea(
+                attrs={
+                    'class':'form-control',
+                    'rows':4
+                }
+            ),
+
+            'location': forms.TextInput(
+                attrs={'class':'form-control'}
+            ),
+
+            'application_deadline': forms.DateInput(
+                attrs={
+                    'class':'form-control',
+                    'type':'date'
+                }
+            ),
+        }

@@ -23,12 +23,22 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'jobs:job_list' %}">Browse Jobs</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link"
+                        href="{% url 'jobs:my_applications' %}">
+                        My Applications
+                        </a>
+                    </li>
                     {% if user.is_authenticated and user.is_staff %}
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'jobs:recruiter_dashboard' %}">Recruiter Dashboard</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'admin:logout' %}">Log out</a>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button class="nav-link btn btn-link">
+                            Log out
+                        </button>
+                    </form>
                     </li>
                     {% else %}
                     <li class="nav-item">

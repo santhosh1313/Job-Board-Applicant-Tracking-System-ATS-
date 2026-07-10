@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+
+<h2>
+Post New Job
+</h2>
+
+
+<form method="post">
+
+{% csrf_token %}
+
+
+{{form.as_p}}
+
+
+<button 
+class="btn btn-success">
+
+Post Job
+
+</button>
+
+
+</form>
+
+
+{% endblock %}

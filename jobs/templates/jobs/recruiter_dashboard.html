@@ -4,6 +4,7 @@
 
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <a href="{% url 'jobs:post_job' %}"class="btn btn-success">+ Post Job</a>
     <h1 class="mb-0">Candidate Pipeline</h1>
     <form method="get" class="d-flex gap-2">
         <select name="job" class="form-select" onchange="this.form.submit()">

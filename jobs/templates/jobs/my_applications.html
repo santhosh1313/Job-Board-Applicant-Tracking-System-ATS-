@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+My Applications
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<h2 class="mb-4">
+Track Your Applications
+</h2>
+
+
+<form method="get"
+      class="mb-4">
+
+
+<div class="input-group">
+
+
+<input 
+type="email"
+name="email"
+class="form-control"
+placeholder="Enter your application email"
+value="{{email}}"
+required>
+
+
+<button class="btn btn-primary">
+
+Search
+
+</button>
+
+
+</div>
+
+
+</form>
+
+
+
+{% if applications %}
+
+
+<div class="row">
+
+
+{% for app in applications %}
+
+
+<div class="col-md-6 mb-3">
+
+
+<div class="card shadow">
+
+
+<div class="card-body">
+
+
+<h4>
+{{app.job.title}}
+</h4>
+
+
+<p>
+
+{{app.job.company.name}}
+
+</p>
+
+
+
+<p>
+
+Applied On:
+
+{{app.applied_at|date:"d M Y"}}
+
+</p>
+
+
+<h5>
+
+
+{% if app.status == "APPLIED" %}
+
+
+<span class="badge bg-primary">
+
+Application Received
+
+</span>
+
+
+
+{% elif app.status == "REVIEW" %}
+
+
+<span class="badge bg-warning">
+
+Under HR Review
+
+</span>
+
+
+
+{% elif app.status == "SHORTLIST" %}
+
+
+<span class="badge bg-success">
+
+Shortlisted 🎉
+
+</span>
+
+
+
+{% else %}
+
+
+<span class="badge bg-danger">
+
+Rejected
+
+</span>
+
+
+
+{% endif %}
+
+
+</h5>
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+{% endfor %}
+
+
+</div>
+
+
+
+{% elif email %}
+
+
+<div class="alert alert-danger">
+
+No applications found with this email.
+
+</div>
+
+
+{% endif %}
+
+
+{% endblock %}
